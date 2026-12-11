@@ -21,3 +21,5 @@ Starling is a 2D framework for ActionScript 3 (Adobe AIR and Flash Player), rend
 - Imports are sorted alphabetically; `util/import_sorter` checks and fixes that.
 
 - Commit messages: short, lowercase, past tense ("added ...", "fixed ...").
+
+- Credit AI assistance with an `Assisted-by: <model>` trailer, not `Co-Authored-By`.
