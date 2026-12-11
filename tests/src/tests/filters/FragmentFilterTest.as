@@ -10,14 +10,33 @@
 
 package tests.filters
 {
+    import starling.display.Image;
+    import starling.display.Quad;
     import starling.display.Sprite;
     import starling.events.EnterFrameEvent;
     import starling.events.Event;
+    import starling.filters.ColorMatrixFilter;
     import starling.filters.FragmentFilter;
     import starling.unit.UnitTest;
 
+    import utils.GoldenFixture;
+
     public class FragmentFilterTest extends UnitTest
     {
+        private var _fixture:GoldenFixture;
+
+        override public function setUp():void
+        {
+            super.setUp();
+            _fixture = new GoldenFixture();
+        }
+
+        override public function tearDown():void
+        {
+            _fixture.dispose();
+            super.tearDown();
+        }
+
         public function testEnterFrameEvent():void
         {
             var eventCount:int = 0;
@@ -53,6 +72,33 @@ package tests.filters
             {
                 ++eventCount;
             }
+        }
+
+        public function testClipRectMaskOverFilteredObject(onComplete:Function):void
+        {
+            var canvas:Sprite = _fixture.createCanvas();
+
+            var filter:ColorMatrixFilter = new ColorMatrixFilter();
+            filter.adjustHue(0.5);
+
+            // drawing the last pass directly to the back buffer must restore the clipRect
+            filter.alwaysDrawToBackBuffer = true;
+
+            var image:Image = new Image(_fixture.checkerboardTexture);
+            image.scale = 3;
+            image.x = image.y = 16;
+            image.filter = filter;
+
+            // an axis-aligned, untextured quad is applied as clipRect instead of stencil mask
+            var content:Sprite = new Sprite();
+            content.addChild(image);
+            content.mask = new Quad(64, 40);
+            content.mask.x = 24;
+            content.mask.y = 56;
+            canvas.addChild(content);
+
+            assertMatchesGolden(canvas, "filters/clip-rect-mask", onComplete);
+            filter.dispose();
         }
     }
 }

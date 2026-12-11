@@ -528,5 +528,53 @@ package tests.display
 
             assertMatchesGolden(canvas, "display/mask", onComplete);
         }
+
+        public function testNestedInvertedMaskRendering(onComplete:Function):void
+        {
+            var canvas:Sprite = _fixture.createCanvas();
+            var cellSize:int = _fixture.width / 2;
+
+            // one cell per combination of 'maskInverted' on the outer and inner object
+            for (var i:int = 0; i < 4; ++i)
+            {
+                var cell:Sprite = createNestedMaskCell(cellSize, i % 2 == 1, i >= 2);
+                cell.x = (i % 2) * cellSize;
+                cell.y = int(i / 2) * cellSize;
+                canvas.addChild(cell);
+            }
+
+            assertMatchesGolden(canvas, "display/nested-inverted-mask", onComplete);
+        }
+
+        private function createNestedMaskCell(size:int, outerInverted:Boolean,
+                                              innerInverted:Boolean):Sprite
+        {
+            var center:Number = size / 2;
+
+            // inner object and inner mask both cross the edge of the outer mask
+            var innerMask:Canvas = new Canvas();
+            innerMask.drawCircle(22, 22, 20);
+
+            var inner:Quad = new Quad(44, 44, 0x40e0e0);
+            inner.x = inner.y = center - 22;
+            inner.mask = innerMask;
+            inner.maskInverted = innerInverted;
+
+            var background:Image = new Image(_fixture.checkerboardTexture);
+            background.width = background.height = size;
+
+            // rotated, so that it requires the stencil buffer even when not inverted
+            var outerMask:Quad = new Quad(36, 36);
+            outerMask.alignPivot();
+            outerMask.x = outerMask.y = center;
+            outerMask.rotation = deg2rad(45);
+
+            var outer:Sprite = new Sprite();
+            outer.addChild(background);
+            outer.addChild(inner);
+            outer.mask = outerMask;
+            outer.maskInverted = outerInverted;
+            return outer;
+        }
     }
 }
