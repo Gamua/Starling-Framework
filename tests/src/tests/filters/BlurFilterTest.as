@@ -11,34 +11,22 @@
 package tests.filters
 {
     import starling.display.Image;
-    import starling.display.Sprite;
     import starling.filters.BlurFilter;
+    import starling.textures.Texture;
     import starling.unit.UnitTest;
 
-    import utils.GoldenFixture;
+    import utils.GoldenCanvas;
+    import utils.createCheckerboardTexture;
 
     public class BlurFilterTest extends UnitTest
     {
-        private var _fixture:GoldenFixture;
-
-        override public function setUp():void
-        {
-            super.setUp();
-            _fixture = new GoldenFixture();
-        }
-
-        override public function tearDown():void
-        {
-            _fixture.dispose();
-            super.tearDown();
-        }
-
         public function testRendering(onComplete:Function):void
         {
-            var canvas:Sprite = _fixture.createCanvas();
+            var canvas:GoldenCanvas = new GoldenCanvas();
+            var checkerboard:Texture = createCheckerboardTexture();
             var filter:BlurFilter = new BlurFilter(2, 2);
 
-            var image:Image = new Image(_fixture.checkerboardTexture);
+            var image:Image = new Image(checkerboard);
             image.scale = 2;
             image.x = image.y = 32;
             image.filter = filter;
@@ -46,6 +34,7 @@ package tests.filters
 
             assertMatchesGolden(canvas, "filters/blur", onComplete);
             filter.dispose();
+            checkerboard.dispose();
         }
     }
 }

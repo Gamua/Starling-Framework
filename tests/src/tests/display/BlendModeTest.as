@@ -15,27 +15,14 @@ package tests.display
     import starling.display.BlendMode;
     import starling.display.Image;
     import starling.display.Quad;
-    import starling.display.Sprite;
+    import starling.textures.Texture;
     import starling.unit.UnitTest;
 
-    import utils.GoldenFixture;
+    import utils.GoldenCanvas;
+    import utils.createCheckerboardTexture;
 
     public class BlendModeTest extends UnitTest
     {
-        private var _fixture:GoldenFixture;
-
-        override public function setUp():void
-        {
-            super.setUp();
-            _fixture = new GoldenFixture();
-        }
-
-        override public function tearDown():void
-        {
-            _fixture.dispose();
-            super.tearDown();
-        }
-
         public function testRegisterBlendMode():void
         {
             var name:String = "test";
@@ -70,12 +57,13 @@ package tests.display
 
         public function testRendering(onComplete:Function):void
         {
-            var canvas:Sprite = _fixture.createCanvas();
+            var canvas:GoldenCanvas = new GoldenCanvas();
+            var checkerboard:Texture = createCheckerboardTexture();
             var blendModes:Array = [BlendMode.NORMAL, BlendMode.ADD, BlendMode.MULTIPLY, BlendMode.SCREEN];
 
-            var background:Image = new Image(_fixture.checkerboardTexture);
-            background.width = _fixture.width;
-            background.height = _fixture.height;
+            var background:Image = new Image(checkerboard);
+            background.width = canvas.canvasWidth;
+            background.height = canvas.canvasHeight;
             canvas.addChild(background);
 
             for (var i:int = 0; i < blendModes.length; ++i)
@@ -89,6 +77,7 @@ package tests.display
             }
 
             assertMatchesGolden(canvas, "display/blend-modes", onComplete);
+            checkerboard.dispose();
         }
     }
 }

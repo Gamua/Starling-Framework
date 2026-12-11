@@ -19,29 +19,17 @@ package tests.display
     import starling.display.Quad;
     import starling.display.Sprite;
     import starling.display.Stage;
+    import starling.textures.Texture;
     import starling.unit.UnitTest;
     import starling.utils.Align;
     import starling.utils.deg2rad;
 
-    import utils.GoldenFixture;
+    import utils.GoldenCanvas;
+    import utils.createCheckerboardTexture;
 
     public class DisplayObjectTest extends UnitTest
     {
         private static const E:Number = 0.0001;
-
-        private var _fixture:GoldenFixture;
-
-        override public function setUp():void
-        {
-            super.setUp();
-            _fixture = new GoldenFixture();
-        }
-
-        override public function tearDown():void
-        {
-            _fixture.dispose();
-            super.tearDown();
-        }
 
         public function testBase():void
         {
@@ -511,14 +499,15 @@ package tests.display
 
         public function testMaskRendering(onComplete:Function):void
         {
-            var canvas:Sprite = _fixture.createCanvas();
+            var canvas:GoldenCanvas = new GoldenCanvas();
+            var checkerboard:Texture = createCheckerboardTexture();
 
             var mask:Canvas = new Canvas();
-            mask.drawCircle(_fixture.width / 2, _fixture.height / 2, 50);
+            mask.drawCircle(canvas.canvasWidth / 2, canvas.canvasHeight / 2, 50);
 
-            var image:Image = new Image(_fixture.checkerboardTexture);
-            image.width = _fixture.width;
-            image.height = _fixture.height;
+            var image:Image = new Image(checkerboard);
+            image.width = canvas.canvasWidth;
+            image.height = canvas.canvasHeight;
 
             // the mask is placed in the local space of the masked object, which is unscaled here
             var content:Sprite = new Sprite();
@@ -527,27 +516,30 @@ package tests.display
             canvas.addChild(content);
 
             assertMatchesGolden(canvas, "display/mask", onComplete);
+            checkerboard.dispose();
         }
 
         public function testNestedInvertedMaskRendering(onComplete:Function):void
         {
-            var canvas:Sprite = _fixture.createCanvas();
-            var cellSize:int = _fixture.width / 2;
+            var canvas:GoldenCanvas = new GoldenCanvas();
+            var checkerboard:Texture = createCheckerboardTexture();
+            var cellSize:int = canvas.canvasWidth / 2;
 
             // one cell per combination of 'maskInverted' on the outer and inner object
             for (var i:int = 0; i < 4; ++i)
             {
-                var cell:Sprite = createNestedMaskCell(cellSize, i % 2 == 1, i >= 2);
+                var cell:Sprite = createNestedMaskCell(checkerboard, cellSize, i % 2 == 1, i >= 2);
                 cell.x = (i % 2) * cellSize;
                 cell.y = int(i / 2) * cellSize;
                 canvas.addChild(cell);
             }
 
             assertMatchesGolden(canvas, "display/nested-inverted-mask", onComplete);
+            checkerboard.dispose();
         }
 
-        private function createNestedMaskCell(size:int, outerInverted:Boolean,
-                                              innerInverted:Boolean):Sprite
+        private function createNestedMaskCell(checkerboard:Texture, size:int,
+                                              outerInverted:Boolean, innerInverted:Boolean):Sprite
         {
             var center:Number = size / 2;
 
@@ -560,7 +552,7 @@ package tests.display
             inner.mask = innerMask;
             inner.maskInverted = innerInverted;
 
-            var background:Image = new Image(_fixture.checkerboardTexture);
+            var background:Image = new Image(checkerboard);
             background.width = background.height = size;
 
             // rotated, so that it requires the stencil buffer even when not inverted

@@ -19,26 +19,12 @@ package tests.display
     import starling.unit.UnitTest;
     import starling.utils.Color;
 
-    import utils.GoldenFixture;
+    import utils.GoldenCanvas;
     import utils.MockTexture;
 
     public class QuadTest extends UnitTest
     {
         private static const E:Number = 0.0001;
-
-        private var _fixture:GoldenFixture;
-
-        override public function setUp():void
-        {
-            super.setUp();
-            _fixture = new GoldenFixture();
-        }
-
-        override public function tearDown():void
-        {
-            _fixture.dispose();
-            super.tearDown();
-        }
 
         public function testQuad():void
         {
@@ -154,7 +140,7 @@ package tests.display
 
         public function testRendering(onComplete:Function):void
         {
-            var canvas:Sprite = _fixture.createCanvas();
+            var canvas:GoldenCanvas = new GoldenCanvas();
 
             var gradient:Quad = new Quad(80, 80);
             gradient.setVertexColor(0, Color.RED);

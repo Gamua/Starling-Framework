@@ -26,7 +26,7 @@ package tests.styles
     import starling.utils.MeshSubset;
     import starling.utils.StringUtil;
 
-    import utils.GoldenFixture;
+    import utils.GoldenCanvas;
 
     public class MultiTextureStyleTest extends UnitTest
     {
@@ -36,12 +36,10 @@ package tests.styles
 
         private var _textures:Vector.<Texture>;
         private var _maxTextures:int;
-        private var _fixture:GoldenFixture;
 
         override public function setUp():void
         {
             super.setUp();
-            _fixture = new GoldenFixture();
             _maxTextures = MultiTextureStyle.maxTextures;
             _textures = new <Texture>[];
 
@@ -57,7 +55,6 @@ package tests.styles
         {
             for each (var texture:Texture in _textures) texture.dispose();
             MultiTextureStyle.maxTextures = _maxTextures;
-            _fixture.dispose();
             super.tearDown();
         }
 
@@ -158,8 +155,8 @@ package tests.styles
         {
             MultiTextureStyle.maxTextures = MultiTextureStyle.MAX_NUM_TEXTURES;
 
-            var canvas:Sprite = _fixture.createCanvas();
-            var cellSize:int = _fixture.width / 4;
+            var canvas:GoldenCanvas = new GoldenCanvas();
+            var cellSize:int = canvas.canvasWidth / 4;
             var stripedTextures:Vector.<Texture> = new <Texture>[];
 
             // rotated and tinted, so that texture coordinates and vertex colors must be right, too
@@ -179,7 +176,7 @@ package tests.styles
                 stripedTextures.push(texture);
             }
 
-            var quad:Quad = new Quad(_fixture.width - 16, cellSize / 2, 0x8080ff);
+            var quad:Quad = new Quad(canvas.canvasWidth - 16, cellSize / 2, 0x8080ff);
             quad.style = new MultiTextureStyle();
             quad.x = 8;
             quad.y = 2.25 * cellSize;

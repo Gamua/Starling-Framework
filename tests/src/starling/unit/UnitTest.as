@@ -208,7 +208,10 @@ package starling.unit
         /** Renders the object and compares it with the golden image of the given name.
          *  On a mismatch, the actual and diff images are saved to the failure directory.
          *  'threshold' is the maximum channel delta that is ignored, 'maxDiffRatio' the share
-         *  of pixels that may exceed it. The defaults should tolerate minor GPU differences. */
+         *  of pixels that may exceed it. The defaults should tolerate minor GPU differences.
+         *
+         *  <p>The object is rendered right away; only the comparison is asynchronous. Thus,
+         *  resources the object uses may be disposed as soon as this method returns.</p> */
         protected function assertMatchesGolden(object:DisplayObject, name:String,
                                                onComplete:Function, threshold:int=4,
                                                maxDiffRatio:Number=0.0025):void
