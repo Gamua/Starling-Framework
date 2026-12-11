@@ -1,6 +1,6 @@
 #!/usr/bin/env ruby
 
-#	Import Sorter
+#	Organize Imports
 #	Copyright Gamua GmbH. All Rights Reserved.
 #
 #	This program is free software. You can redistribute and/or modify it
@@ -32,7 +32,7 @@ end
 
 fix = false
 OptionParser.new do |opts|
-  opts.banner = "Usage: import_sorter.rb [--fix] [file or folder ...]\n" \
+  opts.banner = "Usage: organize_imports.rb [--fix] [file or folder ...]\n" \
                 "Checks that the imports in ActionScript files are sorted alphabetically.\n" \
                 "Without arguments, it checks the library, the tests and the samples."
   opts.on('--fix', 'Sort the imports instead of only reporting them') { fix = true }
@@ -53,6 +53,6 @@ end
 unsorted.each { |file| puts "#{fix ? 'Sorted' : 'Unsorted'} imports: #{file}" }
 
 if !fix && !unsorted.empty?
-  puts "Run 'util/import_sorter/import_sorter.rb --fix' to sort them."
+  puts "Run 'util/organize_imports/organize_imports.rb --fix' to sort them."
   exit 1
 end

@@ -18,7 +18,7 @@ jobs:
         run: tests/run.sh
 
       - name: Check Import Order
-        run: ruby util/import_sorter/import_sorter.rb
+        run: ruby util/organize_imports/organize_imports.rb
 
       - name: Upload golden image failures
         if: failure()

@@ -12,5 +12,5 @@ command -v ruby > /dev/null || exit 0
 staged_files() { git diff --cached --name-only --diff-filter=d -z -- '*.as'; }
 
 [ -n "$(staged_files)" ] || exit 0
-staged_files | xargs -0 ruby util/import_sorter/import_sorter.rb --fix >&2
+staged_files | xargs -0 ruby util/organize_imports/organize_imports.rb --fix >&2
 staged_files | xargs -0 git add

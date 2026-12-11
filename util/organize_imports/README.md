@@ -1,11 +1,11 @@
-Import Sorter
-=============
+Organize Imports
+================
 
 Checks that the imports in all ActionScript files are sorted alphabetically, and sorts them on request. Each top-level package (e.g. 'flash', 'starling') gets its own block, separated by a blank line.
 
-    util/import_sorter/import_sorter.rb          # check library, tests and samples
-    util/import_sorter/import_sorter.rb --fix    # sort the imports
-    util/import_sorter/import_sorter.rb FILE ... # check only the given files or folders
+    util/organize_imports/organize_imports.rb          # check library, tests and samples
+    util/organize_imports/organize_imports.rb --fix    # sort the imports
+    util/organize_imports/organize_imports.rb FILE ... # check only the given files or folders
 
 The exit code is 1 if unsorted imports were found (without `--fix`). The CI runs this check, too.
 
