@@ -14,8 +14,6 @@ package starling.rendering
     import flash.display3D.Context3DProgramType;
     import flash.utils.getQualifiedClassName;
 
-    import starling.utils.RenderUtil;
-
     /** An effect drawing a mesh of textured, colored vertices.
      *  This is the standard effect that is the base for all mesh styles;
      *  if you want to create your own mesh styles, you will have to extend this class.

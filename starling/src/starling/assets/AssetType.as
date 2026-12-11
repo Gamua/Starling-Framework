@@ -1,7 +1,6 @@
 package starling.assets
 {
     import flash.media.Sound;
-    import flash.media.Video;
     import flash.utils.ByteArray;
 
     import starling.errors.AbstractClassError;

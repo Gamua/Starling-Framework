@@ -1,7 +1,6 @@
 package scenes
 {
     import starling.display.Image;
-    import starling.text.TextField;
     import starling.textures.Texture;
 
     public class TextureScene extends Scene

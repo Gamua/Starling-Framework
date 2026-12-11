@@ -23,7 +23,6 @@ package starling.display
     import starling.textures.Texture;
     import starling.utils.MatrixUtil;
     import starling.utils.MeshUtil;
-    import starling.utils.execute;
 
     use namespace starling_internal;
 

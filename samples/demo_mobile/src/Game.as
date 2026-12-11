@@ -8,7 +8,6 @@ package
 
     import starling.assets.AssetManager;
     import starling.core.Starling;
-    import starling.display.Button;
     import starling.display.DisplayObject;
     import starling.display.Image;
     import starling.display.Sprite;

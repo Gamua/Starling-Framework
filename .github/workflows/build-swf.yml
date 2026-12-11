@@ -17,8 +17,10 @@ jobs:
         shell: bash
         run: tests/run.sh
 
-      - name: Check Import Order
-        run: ruby util/organize_imports/organize_imports.rb
+      - name: Check Imports
+        run: |
+          ruby util/organize_imports/organize_imports_test.rb
+          ruby util/organize_imports/organize_imports.rb
 
       - name: Upload golden image failures
         if: failure()

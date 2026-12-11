@@ -1,7 +1,5 @@
 package scenes
 {
-    import flash.geom.Rectangle;
-
     import starling.display.Button;
     import starling.display.Sprite;
 

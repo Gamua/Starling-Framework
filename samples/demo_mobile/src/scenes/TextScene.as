@@ -2,7 +2,6 @@ package scenes
 {
     import starling.text.BitmapFont;
     import starling.text.TextField;
-    import starling.text.TextFormat;
     import starling.utils.Align;
     import starling.utils.Color;
 

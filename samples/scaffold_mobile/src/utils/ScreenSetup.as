@@ -16,7 +16,6 @@ package utils
     import flash.geom.Rectangle;
     import flash.system.Capabilities;
 
-    import starling.utils.Pool;
     import starling.utils.SystemUtil;
 
     public class ScreenSetup
